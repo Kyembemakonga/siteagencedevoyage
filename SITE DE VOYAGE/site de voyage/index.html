@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENSE VOYAGES | L'Art de l'Évasion</title>
+    <!-- Polices et Icones -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        :root {
+            --primary: #0a2d42;     
+            --accent: #d4af37;      
+            --bg-light: #fcfbfc;    
+            --text-dark: #1e272c;   
+            --text-light: #62757f;  
+            --white: #ffffff;
+            --shadow: 0 20px 40px rgba(10, 45, 66, 0.06);
+            --transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--bg-light); color: var(--text-dark); overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+
+        /* GESTION DES PAGES (Cachées par défaut sauf l'accueil) */
+        .page-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .page-section.active-page {
+            display: block;
+            opacity: 1;
+        }
+
+        /* NAVBAR */
+        header { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 30px 8%; display: flex; justify-content: space-between; align-items: center; background: transparent; transition: var(--transition); }
+        header.scrolled, header.internal-page { background: var(--white); padding: 15px 8%; box-shadow: var(--shadow); }
+        .logo { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; color: var(--white); letter-spacing: 1px; transition: var(--transition); }
+        header.scrolled .logo, header.internal-page .logo { color: var(--primary); }
+        .logo span { color: var(--accent); }
+        .nav-menu { display: flex; gap: 40px; list-style: none; }
+        .nav-menu a { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--white); transition: var(--transition); cursor: pointer; }
+        header.scrolled .nav-menu a, header.internal-page .nav-menu a { color: var(--text-dark); }
+        .nav-menu a:hover, .nav-menu a.active { color: var(--accent) !important; }
+
+        /* ÉDITORIAL & TITRES */
+        .editorial-note { text-align: center; max-width: 850px; margin: 0 auto 50px; padding: 0 20px; }
+        .editorial-note span { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 4px; color: var(--accent); margin-bottom: 15px; }
+        .editorial-note p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.9rem; color: var(--primary); line-height: 1.5; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 700; color: var(--primary); }
+        .section-title p { color: var(--text-light); font-size: 1rem; margin-top: 10px; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* HERO (ACCUEIL) */
+        .hero-section { height: 100vh; width: 100%; position: relative; background: var(--primary); }
+        .hero-swiper { width: 100%; height: 100%; }
+        .hero-slide { background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative; }
+        .hero-slide::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10, 45, 66, 0.2), rgba(10, 45, 66, 0.5)); }
+        .hero-caption { position: relative; z-index: 10; text-align: center; color: var(--white); max-width: 900px; padding: 0 20px; }
+        .hero-caption h1 { font-family: 'Cormorant Garamond', serif; font-size: 5.5rem; font-weight: 600; line-height: 1.1; margin-bottom: 30px; }
+        .btn-luxury { display: inline-block; padding: 18px 40px; background: var(--white); color: var(--primary); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; transition: var(--transition); border: none; cursor: pointer; }
+        .btn-luxury:hover { background: var(--accent); color: var(--white); transform: translateY(-3px); }
+
+        /* SECTIONS & GRIDS */
+        section { padding: 100px 8%; background: var(--white); }
+        .bg-light-section { background-color: var(--bg-light); }
+        .editorial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 60px; margin-bottom: 40px; }
+        .grid-img-container { height: 500px; overflow: hidden; box-shadow: var(--shadow); position: relative; }
+        .grid-img-container img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .grid-img-container:hover img { transform: scale(1.05); }
+
+        /* DESTINATIONS & SERVICES CARDS */
+        .dest-card { background: var(--white); box-shadow: var(--shadow); overflow: hidden; transition: var(--transition); }
+        .dest-img-box { height: 400px; overflow: hidden; }
+        .dest-img-box img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .dest-card:hover .dest-img-box img { transform: scale(1.05); }
+        .dest-content { padding: 30px; }
+        .dest-content h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--primary); }
+        .dest-content p { color: var(--accent); font-weight: 700; margin-top: 5px; font-size: 14px; }
+
+        /* SERVICES CARDS WITH INNER GALLERY */
+        .service-large-card { background: var(--white); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; height: 100%; }
+        .service-gallery-container { position: relative; height: 380px; width: 100%; }
+        .service-gallery-swiper { height: 100%; width: 100%; }
+        .mini-next, .mini-prev { position: absolute; top: 50%; transform: translateY(-50%); z-index: 20; width: 35px; height: 35px; background: rgba(255,255,255,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 12px; cursor: pointer; transition: var(--transition); }
+        .mini-next { right: 15px; } .mini-prev { left: 15px; }
+        .service-info-box { padding: 40px; text-align: center; }
+        .service-info-box i { font-size: 30px; color: var(--accent); margin-bottom: 20px; }
+        .service-info-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--primary); margin-bottom: 10px; }
+        .service-info-box p { color: var(--text-light); font-size: 14px; line-height: 1.6; }
+
+        /* OFFRES */
+        .offre-card { display: grid; grid-template-columns: 1.2fr 1fr; background: var(--white); box-shadow: var(--shadow); min-height: 450px; margin-bottom: 50px; overflow: hidden; }
+        .offre-card.reverse { grid-template-columns: 1fr 1.2fr; }
+        .offre-img { background-size: cover; background-position: center; position: relative; transition: var(--transition); }
+        .offre-card:hover .offre-img { transform: scale(1.02); }
+        .offre-tag { position: absolute; top: 30px; left: 30px; background: var(--primary); color: var(--white); padding: 8px 20px; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .offre-det { padding: 60px; display: flex; flex-direction: column; justify-content: center; }
+        .offre-det h3 { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: var(--primary); margin-bottom: 15px; }
+        .offre-det p { color: var(--text-light); line-height: 1.7; margin-bottom: 25px; font-size: 15px; }
+        .offre-price { font-size: 24px; font-weight: 700; color: var(--accent); font-family: 'Cormorant Garamond', serif; }
+
+        /* CONTACT REVISITÉ avec Message + Image */
+        .contact-container { display: grid; grid-template-columns: 1fr 1.2fr; gap: 0; background: var(--white); box-shadow: var(--shadow); overflow: hidden; border-radius: 4px; }
+        .contact-info-panel { background: linear-gradient(rgba(10, 45, 66, 0.85), rgba(10, 45, 66, 0.95)), url('https://images.unsplash.com/photo-1483450388369-9ed95738483c?q=80&w=1000') center/cover; padding: 60px; color: var(--white); display: flex; flex-direction: column; justify-content: center; }
+        .contact-info-panel h3 { font-family: 'Cormorant Garamond', serif; font-size: 3rem; margin-bottom: 20px; color: var(--accent); font-weight: 500; }
+        .contact-info-panel p { font-size: 15px; line-height: 1.8; color: #b0c4de; margin-bottom: 30px; }
+        .contact-details { list-style: none; }
+        .contact-details li { margin-bottom: 15px; font-size: 14px; display: flex; align-items: center; gap: 15px; }
+        .contact-details li i { color: var(--accent); font-size: 18px; }
+        
+        .contact-form-box { padding: 60px; background: var(--white); display: flex; flex-direction: column; justify-content: center; }
+        .form-group { margin-bottom: 25px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 18px; border: 1px solid #e2e8f0; font-family: 'Montserrat', sans-serif; font-size: 14px; outline: none; background: #fafafa; transition: var(--transition); }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); background: var(--white); }
+        .btn-send { background: var(--primary); color: var(--white); padding: 18px 40px; border: none; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; cursor: pointer; transition: var(--transition); width: 100%; }
+        .btn-send:hover { background: var(--accent); }
+
+        /* FOOTER */
+        footer { background: var(--primary); color: var(--white); padding: 60px 8% 40px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); }
+        .swiper-pagination-bullet-active { background: var(--accent) !important; width: 30px !important; border-radius: 4px; }
+
+        @media (max-width: 992px) {
+            .hero-caption h1 { font-size: 3rem; }
+            .offre-card, .offre-card.reverse, .contact-container { grid-template-columns: 1fr; }
+            .editorial-grid { grid-template-columns: 1fr; }
+            .grid-img-container { height: 350px; }
+            .offre-img { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION UNIQUE -->
+    <header id="navbar">
+        <a onclick="switchPage('accueil')" class="logo">SENSE<span>.</span></a>
+        <ul class="nav-menu">
+            <li><a onclick="switchPage('accueil')" id="link-accueil" class="active">Accueil</a></li>
+            <li><a onclick="switchPage('destinations')" id="link-destinations">Destinations</a></li>
+            <li><a onclick="switchPage('services')" id="link-services">Nos Services</a></li>
+            <li><a onclick="switchPage('offres')" id="link-offres">Offres</a></li>
+            <li><a onclick="switchPage('contact')" id="link-contact">Contact</a></li>
+        </ul>
+    </header>
+
+    <!-- ================= PAGE 1 : ACCUEIL ================= -->
+    <div id="page-accueil" class="page-section active-page">
+        <div class="hero-section">
+            <div class="swiper hero-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide hero-slide" style="background-image: url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?q=80&w=2000')">
+                        <div class="hero-caption">
+                            <h1>L'excellence s'envole avec vos désirs</h1>
+                            <a onclick="switchPage('services')" class="btn-luxury">Découvrir nos vols privés</a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide hero-slide" style="background-image: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=2000')">
+                        <div class="hero-caption">
+                            <h1>Prenez la route de l'exception</h1>
+                            <a onclick="switchPage('services')" class="btn-luxury">Louer une supercar</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+
+        <section>
+            <div class="editorial-note">
+                <span>Bienvenue chez SENSE</span>
+                <p>" Concevoir un voyage, c'est écrire le prélude d'une histoire mémorable où chaque escale devient un chef-d'œuvre. "</p>
+            </div>
+            <div class="editorial-grid">
+                <div class="grid-img-container"><img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=800" alt="Aventure"></div>
+                <div class="grid-img-container"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800" alt="Plage"></div>
+                <div class="grid-img-container"><img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?q=80&w=800" alt="Italie"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= PAGE 2 : DESTINATIONS (Enrichie en images) ================= -->
+    <div id="page-destinations" class="page-section">
+        <section style="margin-top: 80px;">
+            <div class="editorial-note">
+                <span>Inspiration d'Ailleurs</span>
+                <p>" Voyager sert à acquérir de nouveaux yeux pour contempler la beauté secrète du monde. "</p>
+            </div>
+            <div class="section-title">
+                <h2>Destinations Prisées</h2>
+                <p>Une sélection de nos plus beaux horizons</p>
+            </div>
+            
+            <div class="swiper multi-item-swiper">
+                <div class="swiper-wrapper">
+                    <!-- Destinations supplémentaires -->
+                    <div class="swiper-slide dest-card">
+                        <div class="dest-img-box"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=800" alt="Bali"></div>
+                        <div class="dest-content"><h3>Merveilles de Bali</h3><p>Voyage Privé — À partir de 3 200 €</p></div>
+                    </div>
+                    <div class="swiper-slide dest-card">
+                        <div class="dest-img-box"><img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=800" alt="Islande"></div>
+                        <div class="dest-content"><h3>Aurores d'Islande</h3><p>Expédition — À partir de 4 500 €</p></div>
+                    </div>
+                    <div class="swiper-slide dest-card">
+                        <div class="dest-img-box"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=800" alt="Kyoto"></div>
+                        <div class="dest-content"><h3>Traditions de Kyoto</h3><p>Immersion Culturelle — À partir de 5 100 €</p></div>
+                    </div>
+                    <div class="swiper-slide dest-card">
+                        <div class="dest-img-box"><img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?q=80&w=800" alt="Polynésie"></div>
+                        <div class="dest-content"><h3>Lagons de Bora Bora</h3><p>Évasion Tropicale — À partir de 7 400 €</p></div>
+                    </div>
+                    <div class="swiper-slide dest-card">
+                        <div class="dest-img-box"><img src="https://images.unsplash.com/photo-1547153760-18fc86324498?q=80&w=800" alt="Amalfi"></div>
+                        <div class="dest-content"><h3>Côte Amalfitaine</h3><p>Dolce Vita — À partir de 3 900 €</p></div>
+                    </div>
+                </div>
+                <div class="swiper-pagination" style="margin-top: 50px; position: relative;"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= PAGE 3 : SERVICES (Plus d'images imbriquées) ================= -->
+    <div id="page-services" class="page-section">
+        <section style="margin-top: 80px;" class="bg-light-section">
+            <div class="section-title">
+                <h2>Nos Métiers, Vos Privilèges</h2>
+                <p>Faites défiler les images à l'intérieur de chaque service d'exception</p>
+            </div>
+            
+            <div class="swiper multi-item-swiper">
+                <div class="swiper-wrapper">
+                    <!-- Service 1: Aviation -->
+                    <div class="swiper-slide service-large-card">
+                        <div class="service-gallery-container">
+                            <div class="swiper service-gallery-swiper">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide" style="background: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=600') center/cover;"></div>
+                                    <div class="swiper-slide" style="background: url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?q=80&w=600') center/cover;"></div>
+                                    <div class="swiper-slide" style="background: url('https://images.unsplash.com/photo-1517999144091-3d9dca6d1e43?q=80&w=600') center/cover;"></div>
+                                </div>
+                            </div>
+                            <div class="mini-prev"><i class="fa-solid fa-chevron-left"></i></div>
+                            <div class="mini-next"><i class="fa-solid fa-chevron-right"></i></div>
+                        </div>
+                        <div class="service-info-box">
+                            <i class="fa-solid fa-plane"></i>
+                            <h3>Aviation & Jets Privés</h3>
+                            <p>Des vols sur-mesure sans contraintes horaires vers toutes les pistes du globe.</p>
+                        </div>
+                    </div>
+
+                    <!-- Service 2: Hôtels -->
+                    <div class="swiper-slide service-large-card">
+                        <div class="service-gallery-container">
+                            <div class="swiper service-gallery-swiper">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide" style="background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=600') center/cover;"></div>
+                                    <div class="swiper-slide" style="background: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=600') center/cover;"></div>
+                                    <div class="swiper-slide" style="background: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=600') center/cover;"></div>
+                                </div>
+                            </div>
+                            <div class="mini-prev"><i class="fa-solid fa-chevron-left"></i></div>
+                            <div class="mini-next"><i class="fa-solid fa-chevron-right"></i></div>
+                        </div>
+                        <div class="service-info-box">
+                            <i class="fa-solid fa-hotel"></i>
+                            <h3>Hôtels & Suites d'Exception</h3>
+                            <p>Une collection exclusive des plus somptueux palaces et villas secrètes.</p>
+                        </div>
+                    </div>
+
+                    <!-- Service 3: Yachts & Croisières (Ajouté) -->
+                    <div class="swiper-slide service-large-card">
+                        <div class="service-gallery-container">
+                            <div class="swiper service-gallery-swiper">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide" style="background: url('https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?q=80&w=600') center/cover;"></div>
+                                    <div class="swiper-slide" style="background: url('https://images.unsplash.com/photo-1505262890012-029291d6f9e5?q=80&w=600') center/cover;"></div>
+                                </div>
+                            </div>
+                            <div class="mini-prev"><i class="fa-solid fa-chevron-left"></i></div>
+                            <div class="mini-next"><i class="fa-solid fa-chevron-right"></i></div>
+                        </div>
+                        <div class="service-info-box">
+                            <i class="fa-solid fa-ship"></i>
+                            <h3>Yachts & Catamarans</h3>
+                            <p>Sillonnez les mers du globe à bord d'un sanctuaire flottant privé avec équipage.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination" style="margin-top: 50px; position: relative;"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= PAGE 4 : OFFRES (Plus d'images et d'offres) ================= -->
+    <div id="page-offres" class="page-section">
+        <section style="margin-top: 80px;">
+            <div class="section-title">
+                <h2>Offres Exclusives</h2>
+                <p>Des opportunités éphémères de déconnexion totale</p>
+            </div>
+
+            <!-- Offre 1 -->
+            <div class="offre-card">
+                <div class="offre-img" style="background-image: url('https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?q=80&w=1200');">
+                    <div class="offre-tag">Saison Haute</div>
+                </div>
+                <div class="offre-det">
+                    <h3>Méditerranée en Yacht Privé</h3>
+                    <p>Prenez le large à bord d'un navire d'exception. Équipage complet à votre disposition, escales préservées et haute gastronomie sur l'eau.</p>
+                    <span class="offre-price">Dès 12 500 € / Semaine</span>
+                </div>
+            </div>
+
+            <!-- Offre 2 (Nouvelle offre ajoutée) -->
+            <div class="offre-card reverse">
+                <div class="offre-det">
+                    <h3>Sanctuaire au cœur du Kenya</h3>
+                    <p>Un lodge luxueux niché en pleine réserve naturelle. Safaris privés à l'aube, nuits étoilées en plein air et dîners gastronomiques autour du feu.</p>
+                    <span class="offre-price">Dès 9 200 € / Personne</span>
+                </div>
+                <div class="offre-img" style="background-image: url('https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=1200');">
+                    <div class="offre-tag">Aventure Premium</div>
+                </div>
+            </div>
+
+            <!-- Offre 3 (Nouvelle offre ajoutée) -->
+            <div class="offre-card">
+                <div class="offre-img" style="background-image: url('https://images.unsplash.com/photo-1548625361-155de0cbb55a?q=80&w=1200');">
+                    <div class="offre-tag">Hiver d'Exception</div>
+                </div>
+                <div class="offre-det">
+                    <h3>Échappée Boréale & Chalet Privé</h3>
+                    <p>Un cocon de bois précieux et de modernité au milieu de sommets enneigés. Spa privatif extérieur avec vue directe sur les aurores boréales.</p>
+                    <span class="offre-price">Dès 8 900 € / Semaine</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= PAGE 5 : CONTACT (Revisité avec Message complet + Image en fond) ================= -->
+    <div id="page-contact" class="page-section">
+        <section style="margin-top: 80px;" class="bg-light-section">
+            <div class="contact-container">
+                <!-- Panneau de Gauche : Messages et Infos avec Image de fond -->
+                <div class="contact-info-panel">
+                    <h3>Donnez vie à vos rêves</h3>
+                    <p>Chaque grand voyage commence par une simple discussion. Laissez notre service de haute conciergerie concevoir une expérience qui vous ressemble, entièrement façonnée selon vos envies.</p>
+                    
+                    <ul class="contact-details">
+                        <li><i class="fa-solid fa-envelope"></i> conciergerie@sense-voyages.com</li>
+                        <li><i class="fa-solid fa-phone"></i> +33 (0)1 45 78 90 12</li>
+                        <li><i class="fa-solid fa-location-dot"></i> 22 Place Vendôme, 75001 Paris</li>
+                    </ul>
+                </div>
+
+                <!-- Panneau de Droite : Formulaire de contact -->
+                <div class="contact-form-box">
+                    <form action="#" onsubmit="event.preventDefault(); alert('Votre demande de voyage d\'exception a bien été transmise.');">
+                        <div class="form-group">
+                            <input type="text" placeholder="Votre Nom Complet" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Votre Adresse E-mail" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Décrivez la destination ou le projet de voyage de vos rêves..." rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-send">Demander un itinéraire sur-mesure</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER UNIQUE -->
+    <footer>
+        <p>&copy; 2026 SENSE Voyages. Créateurs d'itinéraires d'exception.</p>
+    </footer>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- LOGIQUE JAVASCRIPT SINGLE PAGE (SPA) -->
+    <script>
+        // Moteur de changement de page
+        function switchPage(pageId) {
+            // 1. Cacher toutes les sections de page
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active-page');
+            });
+            
+            // 2. Afficher la section demandée
+            const targetPage = document.getElementById('page-' + pageId);
+            targetPage.classList.add('active-page');
+
+            // 3. Mettre à jour l'état actif dans le menu
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.getElementById('link-' + pageId).classList.add('active');
+
+            // 4. Forcer la couleur du menu si on quitte l'accueil
+            const header = document.getElementById('navbar');
+            if (pageId === 'accueil') {
+                header.classList.remove('internal-page');
+                if (window.scrollY <= 50) header.classList.remove('scrolled');
+            } else {
+                header.classList.add('internal-page');
+            }
+
+            // 5. Remonter tout en haut automatiquement
+            window.scrollTo(0, 0);
+
+            // Relancer le recalcul des Swipers pour rafraîchir l'affichage
+            setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 50);
+        }
+
+        // Effet scroll de la barre de navigation (Uniquement sur l'accueil)
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('navbar');
+            if (document.getElementById('page-accueil').classList.contains('active-page')) {
+                if (window.scrollY > 50) header.classList.add('scrolled');
+                else header.classList.remove('scrolled');
+            }
+        });
+
+        // --- INITIALISATION DES CARROUSELS ---
+        new Swiper('.hero-swiper', {
+            loop: true,
+            autoplay: { delay: 5000 },
+            effect: 'fade',
+            navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+            pagination: { el: '.swiper-pagination', clickable: true }
+        });
+
+        // Version améliorée du multi-item swiper pour gérer plus de cartes
+        new Swiper('.multi-item-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            pagination: { el: '.swiper-pagination', clickable: true },
+            breakpoints: { 
+                768: { slidesPerView: 2 }, 
+                1024: { slidesPerView: 3 } 
+            }
+        });
+
+        // Galeries internes imbriquées dans les Services
+        document.querySelectorAll('.service-large-card').forEach((card) => {
+            new Swiper(card.querySelector('.service-gallery-swiper'), {
+                loop: true,
+                nested: true,
+                navigation: { nextEl: card.querySelector('.mini-next'), prevEl: card.querySelector('.mini-prev') }
+            });
+        });
+    </script>
+</body>
+</html>
